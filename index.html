@@ -76,6 +76,8 @@ footer{padding:8px 24px 12px;text-align:center;color:var(--muted);font-size:.85r
     <input id="group" name="group" type="text" placeholder="Например, ИС-21" required maxlength="30">
     <label for="age">Возраст</label>
     <input id="age" name="age" type="number" inputmode="numeric" min="14" max="40" placeholder="18" required>
+    <label for="phone">Номер телефона</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 777 123 45 67" required maxlength="20">
     <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
     <button class="btn" id="send" type="submit">Отправить заявку</button>
     <div id="msg" class="msg" role="status" aria-live="polite"></div>
@@ -86,7 +88,7 @@ footer{padding:8px 24px 12px;text-align:center;color:var(--muted);font-size:.85r
 
 <script>
 /* ============ НАСТРОЙКИ ============ */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxmSrTHoxISnU2y61LajphZiIAfhkJYHbkLsufutFrJh4QYDwoprFmfI1z2AfmAwPFGQ/exec"; // URL веб-приложения Google Apps Script
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYh-1w8dcSjqkSW4Npe04_JfK91vsa51zqu4v6UZigo5B5_0pKxm8rvSyKFMK7S2Aelg/exec"; // URL веб-приложения Google Apps Script
 const LOGO_SRC = "logo.jpg";                                // например "logo.png"
 /* =================================== */
 
@@ -97,15 +99,17 @@ const show = (t, ok) => { msg.className = "msg " + (ok ? "ok" : "err"); msg.text
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const fio = form.fio.value.trim().replace(/\s+/g, " "), group = form.group.value.trim(), age = Number(form.age.value);
+  const fio = form.fio.value.trim().replace(/\s+/g, " "), group = form.group.value.trim(), age = Number(form.age.value), phone = form.phone.value.trim();
   if (form.website.value) return;
   if (fio.split(" ").length < 2) return show("Укажите фамилию и имя полностью.", false);
   if (!group) return show("Укажите вашу группу.", false);
   if (!Number.isInteger(age) || age < 14 || age > 40) return show("Возраст — число от 14 до 40.", false);
+  const digits = phone.replace(/\D/g, "");
+  if (!/^[78]?\d{10}$/.test(digits) || digits.length < 10) return show("Укажите номер телефона, например +7 777 123 45 67.", false);
   if (SCRIPT_URL.startsWith("ВСТАВЬТЕ")) return show("Вставьте URL скрипта в SCRIPT_URL.", false);
   btn.disabled = true; btn.textContent = "Отправляем…";
   try {
-    const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fio, group, age }) });
+    const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fio, group, age, phone }) });
     const res = await r.json();
     if (!res.ok) throw new Error(res.error || "unknown");
     show("Заявка отправлена. Ждём вас 18 декабря, ауд. 107!", true);
