@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конкурс 3D-моделирования в Blender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecf1;--grid:#d3d8e0;--ink:#1d2330;--muted:#566074;--card:#f7f8fa;--x:#e5484d;--y:#46a758;--z:#3e63dd;--line:#c3cad6}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f27;--grid:#272c36;--ink:#eef0f4;--muted:#a2abbb;--card:#232832;--line:#3a4150}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:400 clamp(14px,1.9vh,17px)/1.45 "Onest",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;
+  display:flex;flex-direction:column;min-height:100dvh;overflow-x:hidden}
+h1{font:700 clamp(1.4rem,4.6vh,2.6rem)/1.12 "Unbounded",sans-serif;margin:0}
+header{display:flex;align-items:center;gap:clamp(12px,2vw,22px);padding:clamp(10px,2vh,20px) 24px;border-bottom:1px solid var(--line)}
+.cname{font:700 clamp(1.05rem,3vh,1.7rem)/1.15 "Unbounded",sans-serif}
+header img{height:clamp(56px,11vh,100px);width:auto}
+.logo-ph{height:clamp(56px,11vh,100px);min-width:clamp(56px,11vh,100px);padding:0 8px;display:grid;place-items:center;border:1.5px dashed var(--muted);border-radius:8px;font-size:.7rem;color:var(--muted)}
+main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;max-width:1100px;width:100%;margin:0 auto;padding:16px 24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-weight:500}
+.info{display:grid;gap:8px;margin:0 0 14px}
+.info p{margin:0;padding-left:12px;border-left:5px solid var(--x);color:var(--muted)}
+.info p+p{border-color:var(--y)}.info p+p+p{border-color:var(--z)}
+.info b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vh,28px)}
+.card h2{font:700 1.1rem "Unbounded",sans-serif;margin:0 0 4px}
+label{display:block;font-weight:500;margin:clamp(8px,1.6vh,14px) 0 4px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:clamp(8px,1.5vh,12px) 12px}
+input:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{width:100%;margin-top:clamp(12px,2.4vh,20px);border:0;cursor:pointer;font:700 1rem "Onest",sans-serif;padding:clamp(10px,1.8vh,14px);border-radius:10px;background:var(--z);color:#fff}
+.btn:hover{filter:brightness(1.1)}.btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.msg{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:500;font-size:.92rem}
+.msg.ok{display:block;background:color-mix(in srgb,var(--y) 18%,var(--card));border:1px solid var(--y)}
+.msg.err{display:block;background:color-mix(in srgb,var(--x) 14%,var(--card));border:1px solid var(--x)}
+footer{padding:8px 24px 12px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (max-width:800px){
+  main{grid-template-columns:1fr;gap:10px;align-content:center;padding:10px 16px}
+  .info p:nth-child(3){display:none}
+  .facts{margin:8px 0}
+  header{padding:8px 16px}
+  header img,.logo-ph{height:52px;min-width:52px}
+  .cname{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <!-- ЛОГОТИП: впишите путь в LOGO_SRC в скрипте внизу -->
+  <img id="logo" src="logo.jpg" alt="Логотип колледжа" hidden>
+  <div class="logo-ph" id="logoPh">ЛОГО</div>
+  <span class="cname">Высший технический колледж</span>
+</header>
+
+<main>
+  <section>
+    <h1>Конкурс по 3D-моделированию в Blender</h1>
+    <ul class="facts"><li>18 декабря 2026</li><li>Аудитория 107</li><li>1 ч 30 мин</li></ul>
+    <div class="info">
+      <p><b>30 мин — инструктаж.</b> Показываем основные инструменты Blender.</p>
+      <p><b>60 мин — задание.</b> Воссоздайте модель по референсу, без подсказок и готовых ассетов.</p>
+      <p><b>Оценка — 100 баллов.</b> Сходство, инструменты, сетка, скорость, рендер. Призёрам дипломы, всем сертификаты.</p>
+    </div>
+  </section>
+
+  <form id="form" class="card" novalidate>
+    <h2>Заявка на участие</h2>
+    <label for="fio">ФИО</label>
+    <input id="fio" name="fio" type="text" autocomplete="name" placeholder="Иванов Иван Иванович" required maxlength="100">
+    <label for="group">Группа</label>
+    <input id="group" name="group" type="text" placeholder="Например, ИС-21" required maxlength="30">
+    <label for="age">Возраст</label>
+    <input id="age" name="age" type="number" inputmode="numeric" min="14" max="40" placeholder="18" required>
+    <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" id="send" type="submit">Отправить заявку</button>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+  </form>
+</main>
+
+<footer>Организаторы: Баймұхан А.Б., Куандыкова А.А.</footer>
+
+<script>
+/* ============ НАСТРОЙКИ ============ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxN5drVgYo2g1PQIz63nYpZol3fgIEiJvhE8kPPEnivQFe0ey6SLnWIQ716U2TCvjxb2w/exec"; // URL веб-приложения Google Apps Script
+const LOGO_SRC = "logo.jpg";                                // например "logo.png"
+/* =================================== */
+
+if (LOGO_SRC) { const l = document.getElementById("logo"); l.src = LOGO_SRC; l.hidden = false; document.getElementById("logoPh").remove(); }
+
+const form = document.getElementById("form"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+const show = (t, ok) => { msg.className = "msg " + (ok ? "ok" : "err"); msg.textContent = t; };
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fio = form.fio.value.trim().replace(/\s+/g, " "), group = form.group.value.trim(), age = Number(form.age.value);
+  if (form.website.value) return;
+  if (fio.split(" ").length < 2) return show("Укажите фамилию и имя полностью.", false);
+  if (!group) return show("Укажите вашу группу.", false);
+  if (!Number.isInteger(age) || age < 14 || age > 40) return show("Возраст — число от 14 до 40.", false);
+  if (SCRIPT_URL.startsWith("ВСТАВЬТЕ")) return show("Вставьте URL скрипта в SCRIPT_URL.", false);
+  btn.disabled = true; btn.textContent = "Отправляем…";
+  try {
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fio, group, age }) });
+    show("Заявка отправлена. Ждём вас 18 декабря, ауд. 107!", true);
+    form.reset();
+  } catch (err) {
+    show("Не удалось отправить. Проверьте интернет и повторите.", false);
+  } finally { btn.disabled = false; btn.textContent = "Отправить заявку"; }
+});
+</script>
+</body>
+</html>
