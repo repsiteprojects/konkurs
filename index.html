@@ -60,7 +60,7 @@ footer{padding:8px 24px 12px;text-align:center;color:var(--muted);font-size:.85r
 <main>
   <section>
     <h1>Конкурс по 3D-моделированию в Blender</h1>
-    <ul class="facts"><li>18 декабря 2026</li><li>Аудитория 107</li><li>1 ч 30 мин</li></ul>
+    <ul class="facts"><li>17 декабря 2026, 9:00</li><li>Аудитория 106</li><li>1 ч 30 мин</li></ul>
     <div class="info">
       <p><b>30 мин — инструктаж.</b> Показываем основные инструменты Blender.</p>
       <p><b>60 мин — задание.</b> Воссоздайте модель по референсу, без подсказок и готовых ассетов.</p>
@@ -71,9 +71,9 @@ footer{padding:8px 24px 12px;text-align:center;color:var(--muted);font-size:.85r
   <form id="form" class="card" novalidate>
     <h2>Заявка на участие</h2>
     <label for="fio">ФИО</label>
-    <input id="fio" name="fio" type="text" autocomplete="name" placeholder="Әлиев Әли Әлиұлы" required maxlength="100">
+    <input id="fio" name="fio" type="text" autocomplete="name" placeholder="Иванов Иван Иванович" required maxlength="100">
     <label for="group">Группа</label>
-    <input id="group" name="group" type="text" placeholder="Например, ПО-31" required maxlength="30">
+    <input id="group" name="group" type="text" placeholder="Например, ИС-21" required maxlength="30">
     <label for="age">Возраст</label>
     <input id="age" name="age" type="number" inputmode="numeric" min="14" max="40" placeholder="18" required>
     <label for="phone">Номер телефона</label>
@@ -89,7 +89,7 @@ footer{padding:8px 24px 12px;text-align:center;color:var(--muted);font-size:.85r
 <script>
 /* ============ НАСТРОЙКИ ============ */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYh-1w8dcSjqkSW4Npe04_JfK91vsa51zqu4v6UZigo5B5_0pKxm8rvSyKFMK7S2Aelg/exec"; // URL веб-приложения Google Apps Script
-const LOGO_SRC = "logo.jpg";                                // например "logo.png"
+const LOGO_SRC = "logo.png";                                // например "logo.png"
 /* =================================== */
 
 if (LOGO_SRC) { const l = document.getElementById("logo"); l.src = LOGO_SRC; l.hidden = false; document.getElementById("logoPh").remove(); }
@@ -112,7 +112,7 @@ form.addEventListener("submit", async (e) => {
     const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fio, group, age, phone }) });
     const res = await r.json();
     if (!res.ok) throw new Error(res.error || "unknown");
-    show("Заявка отправлена. Ждём вас 18 декабря, ауд. 107!", true);
+    show("Заявка отправлена. Ждём вас 17 декабря в 9:00, ауд. 106!", true);
     form.reset();
   } catch (err) {
     console.error(err); show("Не удалось сохранить заявку: " + err.message, false);
